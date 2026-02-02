@@ -8,7 +8,12 @@ export default function ClientDetails({ client }) {
       <p><b>Marque:</b> {client.marque}</p>
       <p><b>Pays:</b> {client.pays}</p>
       <p><b>MOQ:</b> {client.moq}</p>
-      <p><b>Demande:</b> {client.demande}</p>
+      <div className="demande-lines">
+        {client.demande?.split('\n').map((line, index) => (
+          <p key={index}>• {line}</p>
+        ))}
+      </div>
+
     </div>
   );
 }

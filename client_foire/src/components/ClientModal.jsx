@@ -1,9 +1,14 @@
 import "./clientModal.css";
 
 export default function ClientModal({ client, onClose }) {
+
+  const handlePrint = () => {
+    window.print();
+  };
+
   return (
     <div className="modal-overlay">
-      <div className="modal">
+      <div className="modal print-area">
         <h3>Détails client</h3>
 
         <div className="modal-grid">
@@ -23,10 +28,16 @@ export default function ClientModal({ client, onClose }) {
 
         <div className="modal-text">
           <b>Sélection & demande:</b>
-          <p>{client.demande}</p>
+          {client.demande?.split('\n').map((line, index) => (
+            <p key={index}>• {line}</p>
+          ))}
         </div>
 
-        <button onClick={onClose}>Fermer</button>
+
+        <div className="modal-actions no-print">
+          <button onClick={handlePrint}>Imprimer</button>
+          <button onClick={onClose}>Fermer</button>
+        </div>
       </div>
     </div>
   );
